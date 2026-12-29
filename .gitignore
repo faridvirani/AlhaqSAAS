@@ -1,0 +1,23 @@
+node_modules
+.next
+.next-dev
+.next.stale-*
+/out/
+/next-env.d.ts
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+
+# Local deployment artifacts
+/.firebase/
+/.openai/hosting.json
+/.sites-stage-*/
+/site-package.tar.gz
+firebase-debug.log*
+
+# Local exports and restricted documents
+/.tmp-*.json
+/tmp/
+/secure-assets/

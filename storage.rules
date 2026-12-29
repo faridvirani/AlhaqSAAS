@@ -1,0 +1,64 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function canReadStaffPhotos() {
+      return request.auth != null;
+    }
+
+    function canReadAdmissionPhotos() {
+      return request.auth != null;
+    }
+
+    function canReadDocuments() {
+      return request.auth != null && request.auth.token.recStorageDocumentsRead == true;
+    }
+
+    function canReadPolicyDocuments() {
+      return request.auth != null && request.auth.token.recStoragePolicyRead == true;
+    }
+
+    function canWriteRegistrationFiles() {
+      return request.auth != null && request.auth.token.recStorageRegistrationWrite == true;
+    }
+
+    function validRegistrationImage() {
+      return request.resource.size <= 400 * 1024
+        && request.resource.contentType.matches('image/.*')
+        && request.resource.metadata.uploaderUid == request.auth.uid;
+    }
+
+    match /hr-photos/{allPaths=**} {
+      allow read: if canReadStaffPhotos();
+      allow create, update: if canWriteRegistrationFiles() && validRegistrationImage();
+      allow delete: if canWriteRegistrationFiles();
+    }
+
+    match /admission-photos/{allPaths=**} {
+      allow read: if canReadAdmissionPhotos();
+      allow create, update: if canWriteRegistrationFiles() && validRegistrationImage();
+      allow delete: if canWriteRegistrationFiles();
+    }
+
+    match /hr-documents/{allPaths=**} {
+      allow read: if canReadDocuments();
+      allow create, update: if canWriteRegistrationFiles() && validRegistrationImage();
+      allow delete: if canWriteRegistrationFiles();
+    }
+
+    match /admission-documents/{allPaths=**} {
+      allow read: if canReadDocuments();
+      allow create, update: if canWriteRegistrationFiles() && validRegistrationImage();
+      allow delete: if canWriteRegistrationFiles();
+    }
+
+    match /policy-documents/{allPaths=**} {
+      allow read: if canReadPolicyDocuments();
+      allow write: if false;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

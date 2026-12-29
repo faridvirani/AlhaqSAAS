@@ -1,0 +1,2 @@
+import {AppShell} from '@/components/sidebar';import {EventForm} from '@/components/event-form';import {PageHeader} from '@/components/ui';import {WriteGuard} from '@/components/write-guard';
+export default function NewEvent(){return <AppShell><WriteGuard backHref="/events"><PageHeader title="Create Event" subtitle="Plan an event and assign the people and facilities it needs."/><EventForm/></WriteGuard></AppShell>}

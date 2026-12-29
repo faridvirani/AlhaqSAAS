@@ -1,0 +1,1 @@
+import {AppShell} from '@/components/sidebar';import {Empty,PageHeader} from '@/components/ui';export default function Services(){return <AppShell><PageHeader title="Services & Facilities" subtitle="Resources available for event requests."/><div className="card p-6"><Empty text="No services or facilities have been added."/></div></AppShell>}
